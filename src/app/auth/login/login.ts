@@ -8,7 +8,14 @@ import { FormsModule, NgForm } from '@angular/forms';
   templateUrl: './login.html',
 })
 export class Login {
-  onFormSubmit(form: NgForm) {
-    console.log(form);
+  onFormSubmit(formData: NgForm) {
+    if (formData.form.invalid) {
+      return;
+    }
+    const email = formData.form.value.email;
+    const password = formData.form.value.password;
+
+    console.log(email, password);
+    console.log(formData.form);
   }
 }

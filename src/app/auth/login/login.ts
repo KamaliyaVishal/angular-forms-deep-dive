@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
   imports: [FormsModule],
@@ -7,4 +7,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {}
+export class Login {
+  onFormSubmit(form: NgForm) {
+    console.log(form);
+  }
+}

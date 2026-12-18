@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import {
+  AbstractControl,
   FormArray,
   FormControl,
   FormGroup,
@@ -18,6 +19,15 @@ if (savedFormData) {
   initialEmailVal = JSON.parse(savedFormData).email;
 }
 
+function equalValues(controlName1: string, controlName2: string) {
+  return (control: AbstractControl) => {
+    if (control.get(controlName1)?.value == control.get(controlName2)?.value) {
+      return null;
+    }
+    return { valuesNotEqual: true };
+  };
+}
+
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-signup',
@@ -31,14 +41,19 @@ export class Signup {
     email: new FormControl(initialEmailVal, {
       validators: [Validators.email, Validators.required],
     }),
-    passwords: new FormGroup({
-      password: new FormControl('', {
-        validators: [Validators.required, Validators.minLength(6)],
-      }),
-      confirmPassword: new FormControl('', {
-        validators: [Validators.required, Validators.minLength(6)],
-      }),
-    }),
+    passwords: new FormGroup(
+      {
+        password: new FormControl('', {
+          validators: [Validators.required, Validators.minLength(6)],
+        }),
+        confirmPassword: new FormControl('', {
+          validators: [Validators.required, Validators.minLength(6)],
+        }),
+      },
+      {
+        validators: [equalValues('password', 'confirmPassword')],
+      },
+    ),
     firstName: new FormControl('', { validators: [Validators.required] }),
     lastName: new FormControl('', { validators: [Validators.required] }),
     address: new FormGroup({

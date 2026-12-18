@@ -8,42 +8,4 @@ import { debounceTime } from 'rxjs';
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {
-  private form = viewChild<NgForm>('form');
-  localStorageKey = 'saved-login-form';
-
-  constructor() {
-    //afterNextRender() is a standalone Angular function that registers a callback to run once after the next DOM render cycle completes, strictly on browser platforms.
-    afterNextRender(() => {
-      // Retriving the saved email from browser localstorage
-      const savedFormData = window.localStorage.getItem(this.localStorageKey);
-      if (savedFormData) {
-        setTimeout(() => {
-          this.form()?.controls['email'].setValue(JSON.parse(savedFormData).email);
-        }, 1);
-      }
-
-      // Saving the email to browser localstorage
-      this.form()
-        //debounceTime() is an RxJS filtering operator that delays values from a source Observable and emits only the most recent value after a specified period of inactivity.
-        ?.valueChanges?.pipe(debounceTime(1000))
-        .subscribe({
-          next: (val) =>
-            window.localStorage.setItem(this.localStorageKey, JSON.stringify({ email: val.email })),
-        });
-    });
-  }
-
-  onFormSubmit(formData: NgForm) {
-    if (formData.form.invalid) {
-      return;
-    }
-    const email = formData.form.value.email;
-    const password = formData.form.value.password;
-
-    console.log(email, password);
-    console.log(formData.form);
-
-    formData.form.reset();
-  }
-}
+export class Login {}

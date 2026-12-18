@@ -1,0 +1,34 @@
+<form #form="ngForm" (ngSubmit)="onFormSubmit(form)">
+  <h2>Login</h2>
+
+  <div class="control-row">
+    <div class="control no-margin">
+      <label for="email">Email</label>
+      <!--#email="ngModel" :creates a local reference variable named email in your HTML template and binds 
+      it directly to the NgModel directive instance attached to that input element, rather than the raw HTML <input> DOM element itself.-->
+      <input id="email" type="email" name="email" ngModel required email #email="ngModel" />
+    </div>
+
+    <div class="control no-margin">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        ngModel
+        required
+        minlength="6"
+        #password="ngModel"
+      />
+    </div>
+
+    <button class="button">Login</button>
+  </div>
+
+  @if (email.dirty && email.touched && email.invalid) {
+    <p class="control-error">Invalid email. Please check your email input.</p>
+  }
+  @if (password.dirty && password.touched && password.invalid) {
+    <p class="control-error">Invalid password. Password must have atleast character length.</p>
+  }
+</form>

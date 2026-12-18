@@ -1,4 +1,4 @@
-import { afterNextRender, Component, viewChild } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, inject, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { debounceTime } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { debounceTime } from 'rxjs';
 })
 export class TemplateDrivenLogin {
   private form = viewChild<NgForm>('form');
+  private destroyRef = inject(DestroyRef);
   localStorageKey = 'saved-login-form';
 
   constructor() {
@@ -24,13 +25,15 @@ export class TemplateDrivenLogin {
       }
 
       // Saving the email to browser localstorage
-      this.form()
+      const subscription = this.form()
         //debounceTime() is an RxJS filtering operator that delays values from a source Observable and emits only the most recent value after a specified period of inactivity.
         ?.valueChanges?.pipe(debounceTime(1000))
         .subscribe({
           next: (val) =>
             window.localStorage.setItem(this.localStorageKey, JSON.stringify({ email: val.email })),
         });
+
+      this.destroyRef.onDestroy(() => subscription?.unsubscribe());
     });
   }
 

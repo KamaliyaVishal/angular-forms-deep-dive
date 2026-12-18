@@ -115,6 +115,9 @@
     <button type="submit" class="button" (click)="onFormSubmit()">Sign up</button>
   </p>
 
+  @if (form.touched && form.invalid) {
+    <p class="control-error">Invalid form inputs. Please check your input.</p>
+  }
   @if (emailIsInvalid) {
     <p class="control-error">Invalid email. Please check your email input.</p>
   }

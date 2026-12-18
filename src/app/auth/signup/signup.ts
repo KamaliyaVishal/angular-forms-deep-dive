@@ -63,6 +63,10 @@ export class Signup {
   }
 
   onFormSubmit() {
+    if (this.form.invalid) {
+      console.log('Invalid form inputs');
+      return;
+    }
     console.log(this.form);
   }
 

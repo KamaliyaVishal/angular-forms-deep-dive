@@ -1,5 +1,21 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
+
+export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
+  if (typeof control.value !== 'string' || control.value.length === 0) {
+    return null;
+  }
+
+  const isWhitespace = control.value.trim().length === 0;
+  return isWhitespace ? { whitespace: true } : null;
+}
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -10,7 +26,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 export class Login {
   form = new FormGroup({
     email: new FormControl('', {
-      validators: [Validators.email, Validators.required],
+      validators: [Validators.email, Validators.required, noWhitespaceValidator],
     }),
     password: new FormControl('', {
       validators: [Validators.required, Validators.minLength(6)],
@@ -18,19 +34,11 @@ export class Login {
   });
 
   get emailIsInvalid() {
-    return (
-      this.form.controls.email.touched &&
-      this.form.controls.email.dirty &&
-      this.form.controls.email.invalid
-    );
+    return this.form.controls.email.touched && this.form.controls.email.invalid;
   }
 
   get passwordIsInvalid() {
-    return (
-      this.form.controls.password.touched &&
-      this.form.controls.password.dirty &&
-      this.form.controls.password.invalid
-    );
+    return this.form.controls.password.touched && this.form.controls.password.invalid;
   }
 
   onFormSubmit() {

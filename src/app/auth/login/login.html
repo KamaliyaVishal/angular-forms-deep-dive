@@ -23,9 +23,12 @@
     </div>
 
     <button class="button">Login</button>
-
-    @if ((email.touched || password.touched) && form.form.invalid) {
-      <p class="control-error">Invalid form values detected. Please check your input.</p>
-    }
   </div>
+
+  @if (email.dirty && email.touched && email.invalid) {
+    <p class="control-error">Invalid email. Please check your email input.</p>
+  }
+  @if (password.dirty && password.touched && password.invalid) {
+    <p class="control-error">Invalid password. Password must have atleast character length.</p>
+  }
 </form>

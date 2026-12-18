@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { debounceTime } from 'rxjs';
 
 @Component({
   imports: [FormsModule],
@@ -8,6 +9,20 @@ import { FormsModule, NgForm } from '@angular/forms';
   templateUrl: './login.html',
 })
 export class Login {
+  private form = viewChild<NgForm>('form');
+
+  constructor() {
+    afterNextRender(() => {
+      this.form()
+        //debounceTime() is an RxJS filtering operator that delays values from a source Observable and emits only the most recent value after a specified period of inactivity.
+        ?.valueChanges?.pipe(debounceTime(1000))
+        .subscribe({
+          next: (val) =>
+            window.localStorage.setItem('saved-login-form', JSON.stringify({ email: val.email })),
+        });
+    });
+  }
+
   onFormSubmit(formData: NgForm) {
     if (formData.form.invalid) {
       return;
@@ -17,5 +32,7 @@ export class Login {
 
     console.log(email, password);
     console.log(formData.form);
+
+    formData.form.reset();
   }
 }
